@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Static Creatives — Built to Convert</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Neue+Haas+Grotesk+Display+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --cream: #ede7d9;
+    --accent: #c8a96e;
+    --accent-dark: #8b6914;
+    --muted: #7a7060;
+    --border: rgba(14,14,14,0.12);
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.12s ease;
+    opacity: 0.5;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 56px;
+    mix-blend-mode: normal;
+  }
+  nav::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--paper) 0%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-cta:hover { color: var(--accent-dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding: 0 56px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-number {
+    position: absolute;
+    top: 50%;
+    right: -2%;
+    transform: translateY(-55%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(220px, 28vw, 420px);
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(14,14,14,0.07);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s forwards 0.2s;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(52px, 7vw, 100px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s forwards 0.4s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title .line2 {
+    display: block;
+    padding-left: 80px;
+  }
+
+  .hero-desc {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.9s forwards 0.6s;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s forwards 0.8s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 36px;
+    transition: background 0.25s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-101%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-ghost::after {
+    content: '↓';
+    font-size: 1rem;
+    transition: transform 0.2s;
+  }
+  .btn-ghost:hover::after { transform: translateY(3px); }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding-bottom: 8px;
+  }
+
+  .hero-stat-block {
+    opacity: 0;
+    animation: fadeUp 0.9s forwards 1s;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 320px;
+  }
+  .stat-item {
+    background: var(--paper);
+    padding: 28px 24px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .stat-num sup {
+    font-size: 1.2rem;
+    vertical-align: super;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper);
+    opacity: 0.7;
+  }
+  .marquee-item::after {
+    content: '✦';
+    color: var(--accent);
+    opacity: 1;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 56px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+
+  .how-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .how-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(36px, 4.5vw, 62px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .how-title em { font-style: italic; color: var(--accent); }
+  .how-desc {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 440px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .step {
+    background: var(--cream);
+    padding: 44px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .step:hover { background: var(--paper); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    -webkit-text-stroke: 1px rgba(14,14,14,0.2);
+    line-height: 1;
+    margin-bottom: 32px;
+    transition: color 0.3s, -webkit-text-stroke 0.3s;
+  }
+  .step:hover .step-num {
+    color: var(--accent);
+    -webkit-text-stroke: 0px transparent;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ── PROOF ── */
+  .proof-section {
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .proof-section .section-label { color: var(--accent); }
+  .proof-section .section-label::before { background: var(--accent); }
+
+  .proof-header {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 100px;
+    align-items: start;
+    margin-bottom: 80px;
+  }
+  .proof-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .proof-title em { font-style: italic; color: var(--accent); }
+  .proof-intro {
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.6);
+    padding-top: 12px;
+  }
+
+  .proof-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .proof-card {
+    background: var(--ink);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .proof-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .proof-card:hover { background: #161616; }
+  .proof-card:hover::before { opacity: 1; }
+
+  .proof-metric {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .proof-metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 24px;
+  }
+  .proof-card-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 10px;
+  }
+  .proof-card-desc {
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* ── PACKAGES ── */
+  .packages-section {
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+  }
+
+  .packages-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .packages-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .packages-title em { font-style: italic; color: var(--accent); }
+  .packages-subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto 48px;
+  }
+
+  .pkg {
+    background: var(--paper);
+    padding: 52px 40px;
+    position: relative;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .pkg:hover { background: var(--cream); }
+  .pkg.featured {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .pkg.featured:hover { background: #161616; }
+
+  .pkg-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-bottom: 36px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pkg.featured .pkg-badge {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .pkg-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .pkg-tagline {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+    line-height: 1.5;
+  }
+  .pkg.featured .pkg-tagline { color: rgba(245,240,232,0.5); }
+
+  .pkg-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 36px;
+  }
+  .pkg-price-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.6rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .pkg.featured .pkg-price-num { color: var(--paper); }
+  .pkg-price-currency {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--muted);
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .pkg.featured .pkg-price-currency { color: rgba(245,240,232,0.5); }
+  .pkg-price-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .pkg.featured .pkg-price-note { color: rgba(245,240,232,0.4); }
+
+  .pkg-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 32px;
+  }
+  .pkg.featured .pkg-divider { background: rgba(255,255,255,0.1); }
+
+  .pkg-features {
+    list-style: none;
+    margin-bottom: 44px;
+  }
+  .pkg-features li {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pkg.featured .pkg-features li {
+    color: rgba(245,240,232,0.65);
+    border-bottom-color: rgba(255,255,255,0.07);
+  }
+  .pkg-features li::before {
+    content: '—';
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .pkg-cta {
+    display: block;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .pkg-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: translateY(101%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .pkg-cta span { position: relative; z-index: 1; }
+  .pkg-cta:hover { color: var(--paper); }
+  .pkg-cta:hover::after { transform: translateY(0); }
+
+  .pkg.featured .pkg-cta {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .pkg.featured .pkg-cta::after { background: var(--paper); }
+  .pkg.featured .pkg-cta:hover { color: var(--ink); }
+
+  .retainer-note {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .retainer-note a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .faq-left-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    position: sticky;
+    top: 120px;
+  }
+  .faq-left-title em { font-style: italic; color: var(--accent); }
+
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    gap: 20px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--accent-dark); }
+  .faq-icon {
+    font-size: 1.2rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding-bottom: 24px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 140px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'CONVERT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 14vw, 200px);
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245,240,232,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .cta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .cta-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(40px, 6vw, 88px);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .cta-title em { font-style: italic; color: var(--accent); }
+  .cta-sub {
+    font-size: 0.97rem;
+    color: rgba(245,240,232,0.55);
+    max-width: 480px;
+    margin: 0 auto 52px;
+    line-height: 1.75;
+    position: relative;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .btn-cta-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 20px 44px;
+    font-weight: 500;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-cta-main:hover { background: #d4b87a; transform: translateY(-1px); }
+  .btn-cta-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(245,240,232,0.2);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-cta-ghost:hover { color: var(--paper); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 36px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1rem;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 24px 28px; }
+    section { padding: 80px 28px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 28px 60px; min-height: auto; padding-top: 120px; }
+    .hero-right { justify-content: flex-start; margin-top: 60px; }
+    .hero-bg-number { display: none; }
+    .how-header { grid-template-columns: 1fr; gap: 24px; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .proof-header { grid-template-columns: 1fr; gap: 24px; }
+    .proof-cards { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; gap: 48px; }
+    .faq-left-title { position: static; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .cta-section { padding: 100px 28px; }
+    .cta-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Studio<span>.</span>Creative</a>
+  <a href="#packages" class="nav-cta">View Packages</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Static Ad Creatives — Europe</div>
+    <h1 class="hero-title">
+      Ads that<br>
+      <em>stop</em>
+      <span class="line2">the scroll.</span>
+    </h1>
+    <p class="hero-desc">
+      High-converting static creatives for brands across the UK, Italy, Spain and beyond. Built for paid social. Designed to perform.
+    </p>
+    <div class="hero-actions">
+      <a href="#packages" class="btn-primary"><span>See Packages</span></a>
+      <a href="#how" class="btn-ghost">How it works</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-block">
+      <div class="stat-grid">
+        <div class="stat-item">
+          <span class="stat-num">3<sup>×</sup></span>
+          <span class="stat-label">Average CTR lift</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">48<sup>h</sup></span>
+          <span class="stat-label">Turnaround</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Formats included</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Revisions on brief</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bg-number">50</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">Instagram Feed</span>
+    <span class="marquee-item">Stories 9:16</span>
+    <span class="marquee-item">Square 1:1</span>
+    <span class="marquee-item">Banner 16:9</span>
+    <span class="marquee-item">TikTok Static</span>
+    <span class="marquee-item">Performance Creative</span>
+    <span class="marquee-item">DTC Brands</span>
+    <span class="marquee-item">E-commerce</span>
+    <span class="marquee-item">Fashion & Beauty</span>
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">Instagram Feed</span>
+    <span class="marquee-item">Stories 9:16</span>
+    <span class="marquee-item">Square 1:1</span>
+    <span class="marquee-item">Banner 16:9</span>
+    <span class="marquee-item">TikTok Static</span>
+    <span class="marquee-item">Performance Creative</span>
+    <span class="marquee-item">DTC Brands</span>
+    <span class="marquee-item">E-commerce</span>
+    <span class="marquee-item">Fashion & Beauty</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-label">Process</div>
+  <div class="how-header reveal">
+    <h2 class="how-title">Simple process,<br><em>serious</em> results.</h2>
+    <p class="how-desc">No lengthy onboarding. No 3-week timelines. You brief me on your brand and campaign goal — I deliver scroll-stopping creatives ready to launch.</p>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Brand Brief</div>
+      <p class="step-desc">You share your brand assets, current ads, and campaign objective. Takes 15 minutes max.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Creative Strategy</div>
+      <p class="step-desc">I analyze your audience, competitors, and scroll context. Every angle is chosen deliberately.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Delivery</div>
+      <p class="step-desc">Export-ready files in all formats: 1:1, 9:16, 16:9. Named and organized, ready to upload.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Iterate & Scale</div>
+      <p class="step-desc">See what performs. Brief me on winning angles. Scale with a monthly retainer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof-section">
+  <div class="section-label">Why it works</div>
+  <div class="proof-header reveal">
+    <h2 class="proof-title">Built on<br><em>principles</em>,<br>not guesses.</h2>
+    <p class="proof-intro">
+      Every creative is engineered around proven psychological triggers — contrast, hierarchy, scroll-stopping moments, and benefit-driven copy. Not aesthetics for aesthetics' sake. Creatives that win in the auction.
+    </p>
+  </div>
+  <div class="proof-cards reveal">
+    <div class="proof-card">
+      <div class="proof-metric">2s</div>
+      <div class="proof-metric-label">Thumb-stop window</div>
+      <div class="proof-card-title">First Frame Engineered</div>
+      <p class="proof-card-desc">The first visual element is designed to interrupt the scroll pattern. Bold contrast, unexpected visual hierarchy, instant value signal.</p>
+    </div>
+    <div class="proof-card">
+      <div class="proof-metric">3×</div>
+      <div class="proof-metric-label">Average CTR improvement</div>
+      <div class="proof-card-title">Benefit-First Copy</div>
+      <p class="proof-card-desc">Headlines lead with the outcome your customer wants, not the feature you're proud of. Simple shift, dramatic difference in clicks.</p>
+    </div>
+    <div class="proof-card">
+      <div class="proof-metric">A/B</div>
+      <div class="proof-metric-label">Every batch</div>
+      <div class="proof-card-title">Multiple Angles Per Brief</div>
+      <p class="proof-card-desc">Each batch includes different creative angles so you're always testing. No single point of failure. Your best ads find themselves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section" id="packages">
+  <div class="packages-header reveal">
+    <div class="section-label" style="justify-content:center">Packages</div>
+    <h2 class="packages-title">Choose your <em>volume.</em></h2>
+    <p class="packages-subtitle">All packages include all three formats. No hidden fees. No surprise invoices.</p>
+  </div>
+
+  <div class="packages-grid reveal">
+    <!-- Starter -->
+    <div class="pkg">
+      <div class="pkg-badge">Starter</div>
+      <div class="pkg-name">Test the water</div>
+      <p class="pkg-tagline">Perfect for brands that want to see the quality before committing to volume.</p>
+      <div class="pkg-price">
+        <span class="pkg-price-currency">€</span>
+        <span class="pkg-price-num">299</span>
+        <div>
+          <div class="pkg-price-note">one-time</div>
+        </div>
+      </div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>5 static creatives</li>
+        <li>All 3 formats (1:1, 9:16, 16:9)</li>
+        <li>2 creative angles</li>
+        <li>1 round of revisions</li>
+        <li>48h delivery</li>
+        <li>Export-ready files</li>
+      </ul>
+      <a href="mailto:hello@studiocreative.com?subject=Starter%20Package" class="pkg-cta"><span>Get Started →</span></a>
+    </div>
+
+    <!-- Growth — FEATURED -->
+    <div class="pkg featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Growth</div>
+      <p class="pkg-tagline">The volume needed to test angles, find winners, and avoid creative fatigue.</p>
+      <div class="pkg-price">
+        <span class="pkg-price-currency" style="color:rgba(245,240,232,0.4)">€</span>
+        <span class="pkg-price-num">749</span>
+        <div>
+          <div class="pkg-price-note" style="color:rgba(245,240,232,0.4)">one-time</div>
+        </div>
+      </div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>15 static creatives</li>
+        <li>All 3 formats (1:1, 9:16, 16:9)</li>
+        <li>4 creative angles</li>
+        <li>2 rounds of revisions</li>
+        <li>48–72h delivery</li>
+        <li>Export-ready + organized</li>
+        <li>Brief strategy session (30 min)</li>
+      </ul>
+      <a href="mailto:hello@studiocreative.com?subject=Growth%20Package" class="pkg-cta"><span>Get Started →</span></a>
+    </div>
+
+    <!-- Scale -->
+    <div class="pkg">
+      <div class="pkg-badge">Scale</div>
+      <div class="pkg-name">Full arsenal</div>
+      <p class="pkg-tagline">For brands running serious paid social who need volume, variety, and speed.</p>
+      <div class="pkg-price">
+        <span class="pkg-price-currency">€</span>
+        <span class="pkg-price-num">1,499</span>
+        <div>
+          <div class="pkg-price-note">one-time</div>
+        </div>
+      </div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>30 static creatives</li>
+        <li>All 3 formats (1:1, 9:16, 16:9)</li>
+        <li>6+ creative angles</li>
+        <li>Unlimited revisions on brief</li>
+        <li>72h delivery</li>
+        <li>Creative strategy document</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="mailto:hello@studiocreative.com?subject=Scale%20Package" class="pkg-cta"><span>Get Started →</span></a>
+    </div>
+  </div>
+
+  <p class="retainer-note reveal">
+    Need fresh creatives every month? <a href="mailto:hello@studiocreative.com?subject=Monthly%20Retainer">Ask about the monthly retainer</a> — from €600/month for 15 creatives.
+  </p>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-grid">
+    <div>
+      <div class="section-label reveal">FAQ</div>
+      <h2 class="faq-left-title reveal">Questions<br>you'll <em>ask</em><br>anyway.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          How do I know the creatives will actually convert?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Every creative is built on proven direct-response principles — contrast, benefit-driven headlines, thumb-stopping first frames, and clear CTAs optimized for platform behavior. The Starter package exists precisely so you can test before scaling. If the first batch doesn't beat what you're running now, you don't continue.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          What formats do you deliver?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">All packages include three formats: 1:1 (square, for feed), 9:16 (vertical, for Stories and Reels), and 16:9 (landscape, for banners and YouTube). Files are exported as PNG/JPG at ad-spec resolution, named and organized by format.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          Do I need to provide assets or copy?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Ideally you share brand assets (logo, product photos, color palette). I can work with minimal input and research the brand myself, but the more you share, the sharper the output. Copy is included — I write it as part of the creative strategy.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          Can you work with brands in different languages?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Yes. I work with brands across the UK, Italy, Spain, France, Germany and beyond. Copy is written in English by default and adapted to the target language as needed. Just specify the market in your brief.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          What's the turnaround time?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Starter and Growth packages are delivered within 48 hours of receiving a complete brief. Scale packages within 72 hours. Retainer clients get guaranteed 48h turnaround on all batches.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          What if I'm not happy with the result?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Revisions are included in every package. "On brief" means if you asked for X and I delivered Y, I fix it at no cost. If you change direction mid-project, additional revisions are charged at a flat rate. I make it very clear upfront what's covered.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="cta-label">Ready to start?</div>
+  <h2 class="cta-title">Your next campaign<br>starts with<br><em>one email.</em></h2>
+  <p class="cta-sub">Send me your brand and I'll create 3 free demo creatives before you commit to anything.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@studiocreative.com?subject=Free%20Demo%20Request" class="btn-cta-main">Get Free Demo Creatives</a>
+    <a href="#packages" class="btn-cta-ghost">View Packages</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Studio<span>.</span>Creative</a>
+  <div class="footer-copy">© 2026 — Static Ad Creatives for European Brands</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button, .pkg, .faq-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      ring.style.transform = 'scale(1.4)';
+      ring.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 0);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+</script>
+</body>
+</html>
